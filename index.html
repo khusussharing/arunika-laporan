@@ -1,0 +1,89 @@
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQ9Q3WjhoMLTL5tQAnFAo6lhaVhDKJ4Mg",
+    authDomain: "arunika-laporan.firebaseapp.com",
+    projectId: "arunika-laporan",
+    storageBucket: "arunika-laporan.firebasestorage.app",
+    messagingSenderId: "804795573490",
+    appId: "1:804795573490:web:fb096e82d508dd1a6c5c6b",
+    measurementId: "G-DD7K2XVYZL"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Catatan Tumbuh Kembang</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#fff7f9;--card:#fff;--ink:#3a1f2b;--rose:#b0305f;--soft:#f9dce6;--ok:#17705f;--warn:#a85500}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1218;--card:#2a1b23;--ink:#f6e9ee;--rose:#f08bb0;--soft:#472a37;--ok:#6fd0b8;--warn:#ffb866;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Nunito Sans',sans-serif}main,header{max-width:860px;margin:auto;padding:16px}
+h1,h2{font-family:'Baloo 2',sans-serif;color:var(--rose);margin:0}header{border-bottom:6px solid var(--soft)}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow:auto;padding:8px 0}nav button{font:700 14px 'Nunito Sans';border:0;border-radius:20px;padding:8px 14px;background:var(--soft);color:var(--ink);white-space:nowrap;cursor:pointer}nav button[aria-pressed=true]{background:var(--rose);color:var(--bg)}
+.w{overflow:auto;background:var(--card);margin:10px 0}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}th{background:var(--soft)}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}svg{width:100%;background:var(--card)}small{opacity:.8}button{font:inherit;cursor:pointer}dialog{background:var(--card);color:var(--ink);border:2px solid var(--rose);width:min(360px,90vw)}label{display:block;margin:8px 0}input,select{display:block;width:100%;box-sizing:border-box;font:inherit;padding:6px}</style>
+<header><h1 id="nama"></h1><div id="umur"></div><p><button id="masuk" hidden>Masuk untuk mengisi</button> <button id="profil" hidden>Ubah profil</button></p></header><main><nav></nav><div id="isi"></div></main><dialog></dialog>
+<script>
+// 1. TEMPEL firebaseConfig dari Firebase Console di sini
+const firebaseConfig={apiKey:"",authDomain:"",projectId:"",appId:""};
+const WHO={"L":{"bb":[[0.3487,3.3464,0.14602],[0.2297,4.4709,0.13395],[0.197,5.5675,0.12385],[0.1738,6.3762,0.11727],[0.1553,7.0023,0.11316],[0.1395,7.5105,0.1108],[0.1257,7.934,0.10958],[0.1134,8.297,0.10902],[0.1021,8.6151,0.10882],[0.0917,8.9014,0.10881],[0.082,9.1649,0.10891],[0.073,9.4122,0.10906],[0.0644,9.6479,0.10925],[0.0563,9.8749,0.10949],[0.0487,10.0953,0.10976],[0.0413,10.3108,0.11007],[0.0343,10.5228,0.11041],[0.0275,10.7319,0.11079],[0.0211,10.9385,0.11119],[0.0148,11.143,0.11164],[0.0087,11.3462,0.11211],[0.0029,11.5486,0.11261],[-0.0028,11.7504,0.11314],[-0.0083,11.9514,0.11369],[-0.0137,12.1515,0.11426],[-0.0189,12.3502,0.11485],[-0.024,12.5466,0.11544],[-0.0289,12.7401,0.11604],[-0.0337,12.9303,0.11664],[-0.0385,13.1169,0.11723],[-0.0431,13.3,0.11781],[-0.0476,13.4798,0.11839],[-0.052,13.6567,0.11896],[-0.0564,13.8309,0.11953],[-0.0606,14.0031,0.12008],[-0.0648,14.1736,0.12062],[-0.0689,14.3429,0.12116],[-0.0729,14.5113,0.12168],[-0.0769,14.6791,0.1222],[-0.0808,14.8466,0.12271],[-0.0846,15.014,0.12322],[-0.0883,15.1813,0.12373],[-0.092,15.3486,0.12425],[-0.0957,15.5158,0.12478],[-0.0993,15.6828,0.12531],[-0.1028,15.8497,0.12586],[-0.1063,16.0163,0.12643],[-0.1097,16.1827,0.127],[-0.1131,16.3489,0.12759],[-0.1165,16.515,0.12819],[-0.1198,16.6811,0.1288],[-0.123,16.8471,0.12943],[-0.1262,17.0132,0.13005],[-0.1294,17.1792,0.13069],[-0.1325,17.3452,0.13133],[-0.1356,17.5111,0.13197],[-0.1387,17.6768,0.13261],[-0.1417,17.8422,0.13325],[-0.1447,18.0073,0.13389],[-0.1477,18.1722,0.13453],[-0.1506,18.3366,0.13517]],"tb":[[1.0,49.8842,0.03795],[1.0,54.7244,0.03557],[1.0,58.4249,0.03424],[1.0,61.4292,0.03328],[1.0,63.886,0.03257],[1.0,65.9026,0.03204],[1.0,67.6236,0.03165],[1.0,69.1645,0.03139],[1.0,70.5994,0.03124],[1.0,71.9687,0.03117],[1.0,73.2812,0.03118],[1.0,74.5388,0.03125],[1.0,75.7488,0.03137],[1.0,76.9186,0.03154],[1.0,78.0497,0.03174],[1.0,79.1458,0.03197],[1.0,80.2113,0.03222],[1.0,81.2487,0.0325],[1.0,82.2587,0.03279],[1.0,83.2418,0.0331],[1.0,84.1996,0.03342],[1.0,85.1348,0.03376],[1.0,86.0477,0.0341],[1.0,86.941,0.03445],[1.0,87.8161,0.03479]]},"P":{"bb":[[0.3809,3.2322,0.14171],[0.1714,4.1873,0.13724],[0.0962,5.1282,0.13],[0.0402,5.8458,0.12619],[-0.005,6.4237,0.12402],[-0.043,6.8985,0.12274],[-0.0756,7.297,0.12204],[-0.1039,7.6422,0.12178],[-0.1288,7.9487,0.12181],[-0.1507,8.2254,0.12199],[-0.17,8.48,0.12223],[-0.1872,8.7192,0.12247],[-0.2024,8.9481,0.12268],[-0.2158,9.1699,0.12283],[-0.2278,9.387,0.12294],[-0.2384,9.6008,0.12299],[-0.2478,9.8124,0.12303],[-0.2562,10.0226,0.12306],[-0.2637,10.2315,0.12309],[-0.2703,10.4393,0.12315],[-0.2762,10.6464,0.12323],[-0.2815,10.8534,0.12335],[-0.2862,11.0608,0.1235],[-0.2903,11.2688,0.12369],[-0.2941,11.4775,0.1239],[-0.2975,11.6864,0.12414],[-0.3005,11.8947,0.12441],[-0.3032,12.1015,0.12472],[-0.3057,12.3059,0.12506],[-0.308,12.5073,0.12545],[-0.3101,12.7055,0.12587],[-0.312,12.9006,0.12633],[-0.3138,13.093,0.12683],[-0.3155,13.2837,0.12737],[-0.3171,13.4731,0.12794],[-0.3186,13.6618,0.12855],[-0.3201,13.8503,0.12919],[-0.3216,14.0385,0.12988],[-0.323,14.2265,0.13059],[-0.3243,14.414,0.13135],[-0.3257,14.601,0.13213],[-0.327,14.7873,0.13293],[-0.3283,14.9727,0.13376],[-0.3296,15.1573,0.1346],[-0.3309,15.341,0.13545],[-0.3322,15.524,0.1363],[-0.3335,15.7064,0.13716],[-0.3348,15.8882,0.138],[-0.3361,16.0697,0.13884],[-0.3374,16.2511,0.13968],[-0.3387,16.4322,0.14051],[-0.34,16.6133,0.14132],[-0.3414,16.7942,0.14213],[-0.3427,16.9748,0.14293],[-0.344,17.1551,0.14371],[-0.3453,17.3347,0.14448],[-0.3466,17.5136,0.14525],[-0.3479,17.6916,0.146],[-0.3492,17.8686,0.14675],[-0.3505,18.0445,0.14748],[-0.3518,18.2193,0.14821]],"tb":[[1.0,49.1477,0.0379],[1.0,53.6872,0.0364],[1.0,57.0673,0.03568],[1.0,59.8029,0.0352],[1.0,62.0899,0.03486],[1.0,64.0301,0.03463],[1.0,65.7311,0.03448],[1.0,67.2873,0.03441],[1.0,68.7498,0.0344],[1.0,70.1435,0.03444],[1.0,71.4818,0.03452],[1.0,72.771,0.03464],[1.0,74.015,0.03479],[1.0,75.2176,0.03496],[1.0,76.3817,0.03514],[1.0,77.5099,0.03534],[1.0,78.6055,0.03555],[1.0,79.671,0.03576],[1.0,80.7079,0.03598],[1.0,81.7182,0.0362],[1.0,82.7036,0.03643],[1.0,83.6654,0.03666],[1.0,84.604,0.03688],[1.0,85.5202,0.03711],[1.0,86.4153,0.03734]]}}, CONTOH={"Ceklist":[["9-12","Motorik kasar","Berdiri berpegangan","",""],["9-12","Motorik halus","Menjumput benda kecil dengan 2 jari","",""],["9-12","Bahasa","Mengoceh \"mamama/bababa\"","",""],["9-12","Sosial","Melambaikan tangan / tepuk tangan","",""],["12-18","Motorik kasar","Berdiri sendiri tanpa pegangan","",""],["12-18","Motorik kasar","Berjalan sendiri","",""],["12-18","Motorik halus","Memasukkan benda ke wadah","",""],["12-18","Motorik halus","Menumpuk 2 kubus","",""],["12-18","Bahasa","Memanggil mama/papa dengan arti","",""],["12-18","Bahasa","Mengucapkan 3 kata atau lebih","",""],["12-18","Sosial","Menunjuk benda yang diinginkan","",""],["12-18","Sosial","Menirukan kegiatan orang dewasa","",""],["18-24","Motorik kasar","Berlari beberapa langkah","",""],["18-24","Motorik halus","Mencoret-coret","",""],["18-24","Bahasa","Menunjuk bagian tubuh","",""],["18-24","Bahasa","Menggabungkan 2 kata","",""],["18-24","Sosial","Makan sendiri pakai sendok","",""]],"Vaksin":[["0","Hepatitis B (lahir)","","",""],["0","Polio tetes 0","","",""],["1","BCG","","",""],["2","DTP-HB-Hib 1","","",""],["2","Polio 1","","",""],["2","PCV 1","","",""],["2","Rotavirus 1","","",""],["3","DTP-HB-Hib 2","","",""],["3","Polio 2","","",""],["3","Rotavirus 2","","",""],["4","DTP-HB-Hib 3","","",""],["4","Polio 3","","",""],["4","IPV 1","","",""],["4","PCV 2","","",""],["4","Rotavirus 3","","",""],["6","PCV 3","","",""],["6","Influenza 1","","",""],["7","Influenza 2","","",""],["9","MR 1","","",""],["9","IPV 2","","",""],["9","Japanese Encephalitis (sesuai daerah)","","",""],["12","PCV booster (12-15 bln)","","",""],["12","Varisela 1","","",""],["12","Hepatitis A 1","","",""],["15","Varisela 2","","",""],["18","MR/MMR 2 (15-18 bln)","","",""],["18","DTP-HB-Hib booster","","",""],["18","Polio booster","","",""],["18","Hepatitis A 2","","",""],["19","Influenza ulangan tahunan","","",""],["24","Tifoid","","",""]]};
+const D={},$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),num=s=>parseFloat(String(s).replace(',','.'));
+let P,lahir,sex;
+const bulan=d=>(new Date(d)-lahir)/864e5/30.4375;
+const tabel=(h,r)=>`<div class="w"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(a=>`<tr>${a.map(v=>`<td>${v}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">Belum ada catatan.</td></tr>`}</table></div>`;
+function lms(k,m){const t=WHO[sex][k],i=Math.floor(m);if(!(m>=0)||m>t.length-1)return;const a=t[i],b=t[i+1]||a;return a.map((v,j)=>v+(b[j]-v)*(m-i))}
+const nilai=([L,M,S],z)=>L?M*Math.pow(1+L*S*z,1/L):M*Math.exp(S*z);
+function z(k,m,x){const p=lms(k,m);if(!p||!x)return;const[L,M,S]=p;return L?(Math.pow(x/M,L)-1)/(L*S):Math.log(x/M)/S}
+const kat={bb:v=>v<-3?'Sangat kurang':v<-2?'Kurang':v<=1?'Normal':'Risiko lebih',tb:v=>v<-3?'Sangat pendek':v<-2?'Pendek':v<=3?'Normal':'Tinggi'};
+const zt=(k,v)=>v===undefined?'-':`<span class="${kat[k](v)=='Normal'?'ok':'warn'}">${v.toFixed(2)}<br>${kat[k](v)}</span>`;
+function grafik(k,judul,lo,hi,col){const X=m=>35+m*(555/24),Y=v=>280-(v-lo)/(hi-lo)*265;let s='';
+for(let v=lo;v<=hi;v+=(hi-lo)/5)s+=`<text x="2" y="${Y(v)+4}" font-size="11" fill="currentColor">${Math.round(v)}</text>`;
+for(let m=0;m<=24;m+=3)s+=`<text x="${X(m)-4}" y="297" font-size="11" fill="currentColor">${m}</text>`;
+for(const n of[-3,-2,0,2,3])s+=`<polyline fill="none" stroke="${n?Math.abs(n)>2?'#d33':'#d98a00':'#2a9d7f'}" points="${[...Array(25).keys()].map(m=>X(m)+','+Y(nilai(WHO[sex][k][m],n))).join(' ')}"/><text x="592" y="${Y(nilai(WHO[sex][k][24],n))+4}" font-size="10" fill="currentColor">${n}</text>`;
+for(const r of D.Ukur){const m=bulan(r[0]),v=num(r[col]);if(m>=0&&m<=24&&v)s+=`<circle cx="${X(m)}" cy="${Y(v)}" r="5" fill="var(--rose)"/>`}
+return `<h2>${judul}</h2><svg viewBox="0 0 610 300" role="img" aria-label="${judul}">${s}</svg>`}
+let boleh=false;
+const btn=(n,r)=>boleh?`<button data-n="${n}" data-id="${r.id}">Ubah</button>`:'';
+const tambah=n=>boleh?`<p><button data-n="${n}">+ Tambah catatan</button></p>`:'';
+const views={
+'Ceklist':()=>tambah('Ceklist')+tabel(['Usia (bln)','Aspek','Kemampuan','Status',''],D.Ceklist.map(r=>[esc(r[0]),esc(r[1]),esc(r[2])+(r[4]?`<br><small>${esc(r[4])}</small>`:''),r[3]?`<span class="ok">✓ ${esc(r[3])}</span>`:'Belum dicatat',btn('Ceklist',r)]))+'<small>Ringkasan umum, bukan salinan Buku KIA. Cocokkan dengan buku pink atau tanyakan ke dokter/bidan.</small>',
+'Z-score':()=>tambah('Ukur')+tabel(['Tanggal','Usia','BB (kg)','Z BB/U','PB (cm)','Z PB/U',''],[...D.Ukur].sort((a,b)=>b[0].localeCompare(a[0])).map(r=>{const m=bulan(r[0]);return[esc(r[0]),Math.floor(m)+' bln',esc(r[1]),zt('bb',z('bb',m,num(r[1]))),esc(r[2]),zt('tb',z('tb',m,num(r[2]))),btn('Ukur',r)]}))+grafik('bb','Berat badan menurut usia (kg)',0,20,1)+grafik('tb','Panjang badan menurut usia (cm)',45,100,2)+'<small>Standar WHO. Sumbu datar: usia (bulan). Bayi prematur perlu usia koreksi. Hasil bukan diagnosis.</small>',
+'Riwayat sakit':()=>tambah('Sakit')+tabel(['Mulai','Selesai','Lama','Sakit / keluhan','Catatan',''],[...D.Sakit].sort((a,b)=>b[1].localeCompare(a[1])).map(r=>{const n=Math.round(((r[2]?new Date(r[2]):new Date())-new Date(r[1]))/864e5)+1;return[esc(r[1]),r[2]?esc(r[2]):'<span class="warn">Masih sakit</span>',(n||'-')+' hari',esc(r[0]),esc(r[3]),btn('Sakit',r)]})),
+'Obat':()=>tambah('Obat')+tabel(['Tanggal','Obat','Aturan pakai','Untuk','RS / Klinik','Dokter / Bidan',''],[...D.Obat].sort((a,b)=>b[0].localeCompare(a[0])).map(r=>[...r.slice(0,6).map(esc),btn('Obat',r)])),
+'Vaksinasi':()=>{const u=bulan(new Date());return tambah('Vaksin')+tabel(['Usia (bln)','Vaksin','Status','Tempat / petugas',''],D.Vaksin.map(r=>[esc(r[0]),esc(r[1]),r[2]?`<span class="ok">✓ Sudah ${esc(r[2])}</span>`:u>=+r[0]?'<span class="warn">Belum tercatat</span>':'Belum waktunya',esc([r[3],r[4]].filter(Boolean).join(', ')),btn('Vaksin',r)]))+'<small>Acuan ringkas dari rekomendasi IDAI. Jadwal program pemerintah bisa berbeda (mis. PCV). Kejar imunisasi: tanyakan ke dokter anak.</small>'}};
+const F={Profil:['Nama panggilan*','Tanggal lahir*:date','Jenis kelamin:LP'],Ceklist:['Usia (bln)*','Aspek','Kemampuan*','Tanggal tercapai:date','Catatan'],Ukur:['Tanggal*:date','BB (kg):number','PB (cm):number','Catatan'],Sakit:['Sakit / keluhan*','Tanggal mulai*:date','Tanggal selesai:date','Catatan'],Obat:['Tanggal*:date','Obat*','Aturan pakai','Untuk sakit','RS / Klinik','Dokter / Bidan'],Vaksin:['Usia (bln)*:number','Vaksin*','Tanggal diberikan:date','Tempat','Petugas']};
+let tab='Ceklist',db,fs,simpanan={};
+function buka(n){tab=n;$('#isi').innerHTML=views[n]();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==n))}
+function gambar(){for(const n in F){const s=simpanan[n]||{},base=(CONTOH[n]||[]).map((v,i)=>['b'+i,v]);const ids=new Set(base.map(a=>a[0]));
+D[n]=base.map(([id,v])=>[id,s[id]||v]).concat(Object.entries(s).filter(([id])=>!ids.has(id))).map(([id,v])=>Object.assign([...v],{id}))}
+P=D.Profil[0]||[];lahir=new Date(P[1]||NaN);sex=P[2]=='P'?'P':'L';
+$('#nama').textContent='Tumbuh kembang '+(P[0]||'si kecil');$('#umur').textContent=P[1]?'Usia '+Math.floor(bulan(new Date()))+' bulan':'Masuk lalu isi profil (tanggal lahir) terlebih dulu.';
+$('#profil').hidden=!boleh;buka(tab)}
+function form(n,id){const lama=(D[n].find(r=>r.id==id))||[],d=$('dialog');
+d.innerHTML=`<form method="dialog"><h2>${n}</h2>`+F[n].map((f,i)=>{const[l,t='text']=f.split(':'),req=l.endsWith('*')?'required':'',v=esc(lama[i]||'');
+return `<label>${l}${t=='LP'?`<select name="f${i}"><option value="L">Laki-laki</option><option value="P" ${v=='P'?'selected':''}>Perempuan</option></select>`:`<input name="f${i}" type="${t}" step="any" value="${v}" ${req}>`}</label>`}).join('')+`<button value="simpan">Simpan</button> <button value="batal" formnovalidate>Batal</button> ${id&&simpanan[n]?.[id]?'<button value="hapus" formnovalidate>Hapus isian</button>':''}</form>`;
+d.returnValue='';d.showModal();d.onclose=async()=>{const a=d.returnValue;if(a!='simpan'&&a!='hapus')return;if(a=='hapus'&&!confirm('Hapus isian ini?'))return;
+const fd=new FormData(d.querySelector('form')),key=id||(n=='Profil'?'anak':crypto.randomUUID()),ref=fs.doc(db,n,key);
+try{await(a=='hapus'?fs.deleteDoc(ref):fs.setDoc(ref,{v:F[n].map((_,i)=>fd.get('f'+i))}))}catch(e){alert('Gagal menyimpan: '+e.message)}}}
+for(const n in views){const b=document.createElement('button');b.textContent=n;b.onclick=()=>buka(n);$('nav').append(b)}
+$('#isi').onclick=e=>{const b=e.target.closest('[data-n]');if(b)form(b.dataset.n,b.dataset.id)};
+$('#profil').onclick=()=>form('Profil',D.Profil[0]?.id);
+gambar();
+(async()=>{if(!firebaseConfig.apiKey){$('#umur').textContent='Database belum dipasang: isi firebaseConfig.';return}
+const u='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const[app,au,f]=await Promise.all(['app','auth','firestore'].map(x=>import(u+x+'.js')));fs=f;
+const a=app.initializeApp(firebaseConfig),auth=au.getAuth(a);db=fs.getFirestore(a);
+for(const n in F)fs.onSnapshot(fs.collection(db,n),s=>{simpanan[n]=Object.fromEntries(s.docs.map(x=>[x.id,x.data().v]));gambar()},e=>$('#umur').textContent='Gagal memuat: '+e.message);
+$('#masuk').hidden=false;
+$('#masuk').onclick=()=>auth.currentUser?au.signOut(auth):au.signInWithPopup(auth,new au.GoogleAuthProvider()).catch(e=>alert(e.message));
+au.onAuthStateChanged(auth,x=>{boleh=!!x;$('#masuk').textContent=x?'Keluar ('+x.email+')':'Masuk untuk mengisi';gambar()})})();
+</script></html>
